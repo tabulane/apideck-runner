@@ -1,0 +1,68 @@
+{
+  "name": "apideck-runner",
+  "displayName": "ApiDeck - .http File Runner & API Tester",
+  "description": "Run .http requests from VS Code, inspect responses, and export curl commands locally. Pro unlocks run-all, history and curl export.",
+  "version": "1.0.0",
+  "publisher": "tabulane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tabulane/apideck-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabulane/apideck-runner/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["http", "api", "rest", "curl", "request", "test", "postman"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "compile": "tsc -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch --sourcemap",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "publish:marketplace": "vsce publish --oidc --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "apideck-runner.runRequest", "title": "ApiDeck: Run Request at Cursor" },
+      { "command": "apideck-runner.runAll", "title": "ApiDeck: Run All Requests (Pro)" },
+      { "command": "apideck-runner.exportCurl", "title": "ApiDeck: Export as cURL (Pro)" },
+      { "command": "apideck-runner.showHistory", "title": "ApiDeck: Show Run History (Pro)" },
+      { "command": "apideck-runner.openPurchasePage", "title": "ApiDeck: Buy Pro License" },
+      { "command": "apideck-runner.activateLicense", "title": "ApiDeck: Activate License Key" },
+      { "command": "apideck-runner.deactivateLicense", "title": "ApiDeck: Deactivate License Key" },
+      { "command": "apideck-runner.showLicenseStatus", "title": "ApiDeck: Show License Status" }
+    ],
+    "configuration": {
+      "title": "ApiDeck",
+      "properties": {
+        "apideck-runner.purchaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the Gumroad product page. Set this before publishing."
+        },
+        "apideck-runner.gumroadProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id from the License key block on the product Content tab."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {}
+}
