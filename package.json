@@ -16,11 +16,24 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "keywords": ["http", "api", "rest", "curl", "request", "test", "postman"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "http",
+    "api",
+    "rest",
+    "curl",
+    "request",
+    "test",
+    "postman"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "galleryBanner": {
+    "color": "#1E2433",
+    "theme": "dark"
+  },
   "scripts": {
     "vscode:prepublish": "npm run bundle",
     "compile": "tsc -p ./",
@@ -32,14 +45,38 @@
   },
   "contributes": {
     "commands": [
-      { "command": "apideck-runner.runRequest", "title": "ApiDeck: Run Request at Cursor" },
-      { "command": "apideck-runner.runAll", "title": "ApiDeck: Run All Requests (Pro)" },
-      { "command": "apideck-runner.exportCurl", "title": "ApiDeck: Export as cURL (Pro)" },
-      { "command": "apideck-runner.showHistory", "title": "ApiDeck: Show Run History (Pro)" },
-      { "command": "apideck-runner.openPurchasePage", "title": "ApiDeck: Buy Pro License" },
-      { "command": "apideck-runner.activateLicense", "title": "ApiDeck: Activate License Key" },
-      { "command": "apideck-runner.deactivateLicense", "title": "ApiDeck: Deactivate License Key" },
-      { "command": "apideck-runner.showLicenseStatus", "title": "ApiDeck: Show License Status" }
+      {
+        "command": "apideck-runner.runRequest",
+        "title": "ApiDeck: Run Request at Cursor"
+      },
+      {
+        "command": "apideck-runner.runAll",
+        "title": "ApiDeck: Run All Requests (Pro)"
+      },
+      {
+        "command": "apideck-runner.exportCurl",
+        "title": "ApiDeck: Export as cURL (Pro)"
+      },
+      {
+        "command": "apideck-runner.showHistory",
+        "title": "ApiDeck: Show Run History (Pro)"
+      },
+      {
+        "command": "apideck-runner.openPurchasePage",
+        "title": "ApiDeck: Buy Pro License"
+      },
+      {
+        "command": "apideck-runner.activateLicense",
+        "title": "ApiDeck: Activate License Key"
+      },
+      {
+        "command": "apideck-runner.deactivateLicense",
+        "title": "ApiDeck: Deactivate License Key"
+      },
+      {
+        "command": "apideck-runner.showLicenseStatus",
+        "title": "ApiDeck: Show License Status"
+      }
     ],
     "configuration": {
       "title": "ApiDeck",
@@ -53,6 +90,11 @@
           "type": "string",
           "default": "qY_QQScxMOJH5oLtNIL8sg==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
+        },
+        "apideck-runner.allAccessProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
     }
